@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SistemaMedico.API/SistemaMedico.API.csproj" />
+  <Project Path="SistemaMedico.Application/SistemaMedico.Application.csproj" />
+  <Project Path="SistemaMedico.Domain/SistemaMedico.Domain.csproj" />
+  <Project Path="SistemaMedico.Infrastructure/SistemaMedico.Infrastructure.csproj" />
+</Solution>
