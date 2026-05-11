@@ -1,0 +1,10 @@
+<mat-toolbar color="primary">
+  <span>{{ title() }}</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/patients" routerLinkActive="active">Pacientes</a>
+  <a mat-button routerLink="/appointments" routerLinkActive="active">Citas</a>
+</mat-toolbar>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

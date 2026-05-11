@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar Cita' : 'Nueva Cita' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Paciente</mat-label>
+        <mat-select formControlName="patientId">
+          <mat-option *ngFor="let p of patients" [value]="p.id">
+            {{ p.firstName }} {{ p.lastName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Médico</mat-label>
+        <input matInput formControlName="doctorName">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Fecha</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Hora</mat-label>
+        <input matInput type="time" formControlName="time">
+      </mat-form-field>
+    </div>
+    
+    <div *ngIf="form.errors?.['pastDate']" class="error-msg">
+      La fecha y hora no pueden ser en el pasado
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let s of statuses" [value]="s.value">{{ s.label }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Motivo</mat-label>
+        <textarea matInput formControlName="reason" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Diagnóstico</mat-label>
+        <textarea matInput formControlName="diagnosis" rows="2"></textarea>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Tratamiento</mat-label>
+        <textarea matInput formControlName="treatment" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="onSave()">Guardar</button>
+</mat-dialog-actions>
